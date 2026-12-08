@@ -1,0 +1,7 @@
+{
+  "chars": {
+    "mary": {"outfit":"#426fa8","hat":"headscarf","hair":"long","hair_color":"#3b2a1e","extras":["dress"],"height":1.0},
+    "joseph": {"outfit":"#8b603a","hat":"headscarf","hair":"short","hair_color":"#3b2a1e","facial":"beard","extras":["belt"],"height":1.0},
+    "jesus_child": {"outfit":"#eee4c9","hat":"none","hair":"curly","hair_color":"#4a2f1b","extras":["belt"],"height":0.72}
+  }
+}

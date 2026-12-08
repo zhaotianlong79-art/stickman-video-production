@@ -23,7 +23,7 @@ description: 制作和改进英文旁白驱动的竖屏火柴人短片。适用�
 
 ## 使用 stickman-whatif-studio
 
-此工作流需要独立的 [工具项目](https://github.com/erickinorganico/what-if-stick-animation)。在工具项目根目录执行命令，可参考 examples/smoke 和 examples/bridge。以下 STORY 指故事目录，PY 和 BLENDER 指 kit/env.json 中本机的 Python 和 Blender 路径。可先用 python3 kit/setup.py 准备环境，运行前核对本机脚本选项。
+本仓库附带工具源码和第一集的可重建示例。先读 [README.md](README.md) 配置环境，再从仓库根目录执行命令。以下 STORY 指故事目录，PY 和 BLENDER 指 kit/env.json 中本机的 Python 和 Blender 路径。可先用 python3 kit/setup.py 准备环境，运行前核对本机脚本选项。
 
 | 阶段 | 文件和命令 |
 |---|---|
@@ -34,7 +34,7 @@ description: 制作和改进英文旁白驱动的竖屏火柴人短片。适用�
 | 全片 | 去掉静帧或帧范围参数来渲染整集。需要 Blender 工程时加 --save，并确认贴图可用。重渲染前归档旧画格，确保旧画格不会混入新片。 |
 | 合成 | 画格齐全后运行 PY kit/finish.py STORY --out episode.mp4，合成英文旁白、同步字幕和成片。添加音乐时核对授权及署名，让旁白清楚可辨。 |
 
-若后台 Blender 在 macOS 启动时因 Metal 崩溃，可从桌面 Blender 执行同样的场景构建和渲染流程。复用命令行入口前先检查是否包含结束进程的调用，避免关闭桌面 Blender。
+若后台 Blender 在 macOS 启动时因 Metal 崩溃，可用 README 中的桌面渲染入口继续。
 
 ## 交付检查
 

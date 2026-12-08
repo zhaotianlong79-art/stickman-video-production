@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.cache/
+kit/env.json
+frames/
+stills/
+vo/
+cast/
+check/
+timing.json
+captions.json
+*.wav
+*.mp4
+*.blend
+*.blend1
