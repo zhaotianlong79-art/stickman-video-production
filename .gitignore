@@ -13,3 +13,5 @@ captions.json
 *.mp4
 *.blend
 *.blend1
+
+.DS_Store
