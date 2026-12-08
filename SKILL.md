@@ -1,42 +1,32 @@
 ---
 name: stickman-video-production
-description: 制作和改进英文旁白驱动的竖屏火柴人短片。适用于分镜、角色表演、Blender 场景、逐词字幕和成片导出，以及修复静态画面占时过长的问题。
+description: Produce and revise vertical stick-figure shorts driven by English narration. Use for storyboarding, character animation, Blender scenes, word-synced captions, final export, or fixing long stretches of static footage.
 ---
 
-# 制作火柴人科普短片
+# Produce a stick-figure short
 
-从用户给出的题材、参考片和交付要求确定语言、画幅与目标时长。有既有项目时，先看用户认可的样片及其场景脚本，记录人物占画面比例、切镜频率、动作和场景层次。按用户要求交付素材预览或完整成片。
+Confirm the desired deliverable, language, aspect ratio, and target duration from the user's request. In an existing project, compare the approved reference video and its scene script for character scale, shot length, acting, and set depth. Deliver a materials preview or a finished video as requested.
 
-## 用旁白排分镜
+Read [README.md](README.md) for setup and commands. For Chinese instructions, see the [Simplified Chinese production guide](references/workflow.zh-CN.md).
 
-1. 用一个问题切入，把英文旁白按句分段，先配音再取逐词时间。涉及历史或宗教叙事时，画面和旁白沿用同一来源表述。
-2. 用实际配音时长排镜头。每镜记录起止时间、旁白线索、景别、主体和动作。重录旁白后重新对齐切点。竖屏科普片可从每镜约 1.5–3 秒试起，给重要信息留足阅读时间。
-3. 开场尽快出现人物或事件。用全景交代地点、中景表现行动、近景突出反应或道具。旁白换到另一件事时，检查观众是否同时看到了相应画面。
-4. 地图适合简短交代位置和方向。路线讲清后，切回人物。一次实际返工中，33 秒短片原有约 25 秒地图，重剪为 15 镜后地图约占 3 秒。这个例子用于识别镜头与叙述脱节，实际时长按故事决定。
+## Storyboard to the recording
 
-## 场景与表演
+1. Open with a question or event. Write the narration in short lines, synthesize it, and read the actual line and word timings before setting cuts. For historical or religious accounts, attribute the telling consistently across narration and visuals.
+2. Assign each shot an in and out time, a narration cue, a subject, a framing, and an action. A 1.5–3 second shot is a starting point for fast educational shorts. Give reading and emotional beats room. Recalculate cuts after recording a new take.
+3. Establish place in a wide shot, show action in a medium shot, and emphasize a reaction or object with a close-up. When the narration changes subject, check what the viewer sees at that moment.
+4. Use maps briefly to explain a location or direction, then return to the people acting out the story. In one 33-second episode, the first cut spent about 25 seconds on maps. A 15-shot revision reduced map time to about three seconds and brought the characters into the opening and ending.
 
-- 统一圆头、细线四肢与简化五官，用服装色、头饰、身高区分角色。概念图确定造型，动画使用有透明背景的头、脸、身体与四肢部件。
-- 每镜安排一个可见动作。旅途可先指路再走，下一镜切回同伴的表情。用停顿、转身、伸手、挥手和视线变化串起表演。旁白是画外音时，角色按剧情行动。
-- 用前景遮挡、中景表演区、远景轮廓做出空间层次。树木、街道、木棚和灯光用于区分地点。保证人物轮廓清楚，字幕、地名和脸部各自有空间。
-- 先渲染每镜关键帧，再渲染最难的短段。重点检查角色穿地或重叠、字幕挡住关键动作、夜景过暗、切镜跳变和长时间重复构图。
+## Build readable shots
 
-## 使用 stickman-whatif-studio
+- Keep simple faces, round heads, and thin limbs. Use clothes, headwear, color, and size to distinguish characters. Turn reference designs into separate transparent sprite parts for the rig.
+- Give each shot a readable action. A traveler can point before walking, while a companion turns to follow the gesture. Use pauses, shifts in gaze, reaching, turning, and expression changes to carry the scene during voice-over.
+- Build depth with foreground elements, a clear area for the actors, and a recognizable distant silhouette. Keep faces and important props lit, and reserve space for captions and location labels in the vertical frame.
+- Render representative stills and a short segment before the full render. Look for clipped gestures, feet intersecting the ground, character overlap, dim faces, and transitions that miss the narration.
 
-本仓库附带工具源码和第一集的可重建示例。先读 [README.md](README.md) 配置环境，再从仓库根目录执行命令。以下 STORY 指故事目录，PY 和 BLENDER 指 kit/env.json 中本机的 Python 和 Blender 路径。可先用 python3 kit/setup.py 准备环境，运行前核对本机脚本选项。
+## Run and review
 
-| 阶段 | 文件和命令 |
-|---|---|
-| 配音 | 在 STORY/script.json 设置 title、voice、speed、pause 和 lines。lines 每项包含 text。运行 PY kit/voice.py STORY，生成 voice.wav 和 timing.json。听一遍人名和地名的读音。 |
-| 角色 | 按已有 cast.json 的结构定义角色，运行 PY kit/chars.py STORY。检查 cast/lineup.jpg 和表情部件。 |
-| 场景 | 在 STORY/scene.py 中引入 studio，用 char、walk、expr、gesture 和 shot 安排角色与镜头。用 T.line(i) 或 T.at("word") 对齐旁白。重复词用 n 或 after 指定。角色走路应发生在同一布景内，跨地点切镜时各布置一份演员。 |
-| 预览 | 运行 BLENDER -b --factory-startup --python kit/render.py -- STORY --stills auto。要预览一小段，可用 --preview --frames 1-90。 |
-| 全片 | 去掉静帧或帧范围参数来渲染整集。需要 Blender 工程时加 --save，并确认贴图可用。重渲染前归档旧画格，确保旧画格不会混入新片。 |
-| 合成 | 画格齐全后运行 PY kit/finish.py STORY --out episode.mp4，合成英文旁白、同步字幕和成片。添加音乐时核对授权及署名，让旁白清楚可辨。 |
+Use the included example as a starting point. Configure the narrator in script.json and the cast in cast.json. Generate voice.wav, timing.json, and the character PNGs. In scene.py, use T.line(i) or T.at("word") to connect cuts to the voice. Disambiguate repeated words with n or after. Keep walking paths within a set and place a separate character instance in each distant set.
 
-若后台 Blender 在 macOS 启动时因 Metal 崩溃，可用 README 中的桌面渲染入口继续。
+Use the documented Blender Desktop entry point if background rendering crashes during GPU initialization. Archive old frames before re-rendering and confirm the new sequence is complete before composing the MP4.
 
-## 交付检查
-
-- 顺播成片，核对画面、旁白、字幕和地名。检查帧序连续，视频和音频均能解码。短片时长按本集实际目标判断，项目检查器可能沿用样片的时长阈值。
-- 交付 MP4 和用户需要的工程文件。公开分享时检查私有路径、缓存、素材授权和署名。复制上游代码或文档时保留版权及许可声明。
+Watch the whole export. Check the opening, transitions, and closing against the narration. Confirm that captions are readable, frame numbering is continuous, and audio and video decode at the expected duration. Provide the MP4 and editable scene when requested. Before public release, review asset permissions and attribution and preserve the upstream license for redistributed code.
